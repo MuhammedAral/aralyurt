@@ -2541,3 +2541,55 @@ img {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+
+/* ----- Kiz / erkek sayfasi fotograflari ----- */
+.sayfa-foto-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.sayfa-foto {
+    margin: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.sayfa-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.sayfa-foto figcaption {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.sayfa-fotolar .section-desc a,
+.hero-subtitle a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+    .sayfa-foto-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.sayfa-fotolar {
+    padding: 0 0 80px;
+}
+
+.kyk-intro.kyk-fark {
+    padding-top: 80px;
+}
