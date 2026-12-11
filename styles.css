@@ -2419,3 +2419,75 @@ img {
         font-size: 1.4rem;
     }
 }
+
+/* ===== 2026-12 duzeltmeleri ===== */
+
+/* Karsilastirma tablosu (mobil kart gorunumu): hucre flex oldugunda
+   <strong> etiketleri ayri satira dusuyordu. Hucreyi normal blok yapip
+   etiketi ::before ile en uste aliyoruz; metin tek paragraf gibi akar. */
+@media (max-width: 860px) {
+    .vs-cell {
+        display: block;
+    }
+
+    .vs-cell::after {
+        content: none;
+    }
+
+    .vs-cell::before,
+    .vs-cell.is-plus::before {
+        content: attr(data-label);
+        display: block;
+        position: static;
+        margin-bottom: 7px;
+        font-family: var(--font-heading);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .vs-aral::before,
+    .vs-aral.is-plus::before {
+        color: var(--accent-light);
+    }
+}
+
+/* Kucuk ekranda sabit Instagram/WhatsApp/Ara butonlari metnin ustune
+   biniyordu: butonlari kucultup kenara yaklastiriyoruz, sayfa sonuna
+   da butonlarin altinda kalmamasi icin bosluk birakiyoruz. */
+@media (max-width: 480px) {
+    .phone-btn,
+    .whatsapp-btn,
+    .instagram-btn {
+        width: 46px;
+        height: 46px;
+        right: 12px;
+    }
+
+    .phone-btn {
+        bottom: 14px;
+        font-size: 1.2rem;
+    }
+
+    .whatsapp-btn {
+        bottom: 68px;
+        font-size: 1.35rem;
+    }
+
+    .instagram-btn {
+        bottom: 122px;
+        font-size: 1.35rem;
+    }
+
+    .footer-bottom {
+        padding-bottom: 150px;
+    }
+}
+
+/* Videolara width/height verildi (sayfa kaymasin diye); oranini korusun */
+.gallery-video {
+    height: auto;
+}
+

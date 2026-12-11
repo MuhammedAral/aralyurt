@@ -1,4 +1,16 @@
-# Aral Yurtlari - onbellek kurallari
+# Aral Yurtlari - sunucu kurallari
+
+# www.aralyurt.com -> aralyurt.com (tek adres, https)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_HOST} ^www\.aralyurt\.com$ [NC]
+    RewriteRule ^(.*)$ https://aralyurt.com/$1 [R=301,L]
+</IfModule>
+
+# Bulunamayan sayfalar icin Turkce hata sayfasi
+ErrorDocument 404 /404.html
+
+# Onbellek kurallari
 # HTML her istekte sunucudan dogrulanir, boylece deploy sonrasi
 # ziyaretcilerde eski sayfa kalmaz. CSS/JS surum damgasiyla
 # (?v=...) cagrildigi icin uzun sure onbellekte tutulabilir.
